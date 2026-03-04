@@ -1,0 +1,10 @@
+node_modules/
+vendor/
+.php-cs-fixer.cache
+.phpunit.result.cache
+coverage/
+phpstan.neon
+testbench.yaml
+*.lock
+.idea/
+.vscode/
