@@ -113,6 +113,14 @@ class TimezoneDetectorServiceProvider extends PackageServiceProvider
                 return $this->timezone(fn() => app(TimezoneDetector::class)->getUserTimezone());
             });
         }
+
+        // TextEntry macro: ->toUserTimezone()
+        if (class_exists(\Filament\Infolists\Components\TextEntry::class)) {
+            \Filament\Infolists\Components\TextEntry::macro('toUserTimezone', function () {
+                /** @var \Filament\Infolists\Components\TextEntry $this */
+                return $this->timezone(fn() => app(TimezoneDetector::class)->getUserTimezone());
+            });
+        }
     }
 
     /**
