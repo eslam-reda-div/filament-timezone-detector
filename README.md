@@ -13,7 +13,7 @@ Automatically detects the user's browser timezone and provides **Facade, Helpers
 - **Auto browser detection** — JavaScript detects IANA timezone via `Intl.DateTimeFormat` with 10+ fallback methods
 - **Livewire v4 / SPA compatible** — uses `Livewire.interceptRequest()`, `wire:navigate`, fetch/XHR interceptors, cross-tab BroadcastChannel sync
 - **Middleware** — captures timezone from header, cookie, query param, or form input → stores in session
-- **One-liner macros** — `TextColumn::toUserTimezone()`, `DateTimePicker::fromUserTimezone()`
+- **One-liner macros** — `TextColumn::toUserTimezone()`, `TextEntry::toUserTimezone()`, `DateTimePicker::fromUserTimezone()`
 - **Carbon macros** — `$date->toUserTimezone()`, `->toSystemTimezone()`, `->formatInUserTimezone()`
 - **Facade & helpers** — `TimezoneDetector::forDisplay()`, `to_user_timezone()`, `user_now()`, etc.
 - **Eloquent trait** — `InteractsWithTimezone` for per-attribute conversion
@@ -73,6 +73,14 @@ timezone and sends it via:            (or cookie / query param)        converts 
 TextColumn::make('created_at')->dateTime()->toUserTimezone(),
 TextColumn::make('published_at')->dateTime('M d, Y h:i A')->toUserTimezone(),
 TextColumn::make('updated_at')->since()->toUserTimezone(),
+```
+
+### Filament Infolist Entries
+
+```php
+TextEntry::make('created_at')->dateTime()->toUserTimezone(),
+TextEntry::make('published_at')->dateTime('M d, Y h:i A')->toUserTimezone(),
+TextEntry::make('updated_at')->since()->toUserTimezone(),
 ```
 
 ### Filament Form Fields
@@ -279,6 +287,7 @@ return [
 | Target           | Method                                        |
 | ---------------- | --------------------------------------------- |
 | `TextColumn`     | `->toUserTimezone()`                          |
+| `TextEntry`      | `->toUserTimezone()`                          |
 | `DateTimePicker` | `->toUserTimezone()` / `->fromUserTimezone()` |
 | `DatePicker`     | `->toUserTimezone()`                          |
 
